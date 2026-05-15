@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PediPocket – Urgencias Pediátricas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root {
+  --blue-dark: #0C3D7A;
+  --blue-mid: #1B5FA5;
+  --blue-light: #7EC8F0;
+  --bg: #F0F4FA;
+  --white: #ffffff;
+  --border: #D6E2F0;
+  --text: #1a2a3a;
+  --text-mid: #5a7090;
+  --text-muted: #8BA3BC;
+  --red: #E24B4A; --red-bg: #FCEBEB; --red-text: #A32D2D;
+  --amber: #EF9F27; --amber-bg: #FAEEDA; --amber-text: #854F0B;
+  --green: #1D9E75; --green-bg: #E1F5EE; --green-text: #0F6E56;
+  --teal: #1D9E75; --teal-bg: #E1F5EE; --teal-text: #0F6E56;
+  --blue: #378ADD; --blue-bg: #E6F1FB; --blue-text: #185FA5;
+  --purple: #7F77DD; --purple-bg: #EEEDFE; --purple-text: #3C3489;
+  --coral: #D85A30; --coral-bg: #FAECE7; --coral-text: #712B13;
+  --pink: #D4537E; --pink-bg: #FBEAF0; --pink-text: #72243E;
+  --gray: #888780; --gray-bg: #F1EFE8; --gray-text: #5F5E5A;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: #0C3D7A; }
+body { font-family: 'Nunito Sans', sans-serif; color: var(--text); }
+
+/* APP SHELL */
+#app { max-width: 480px; margin: 0 auto; height: 100vh; display: flex; flex-direction: column; background: var(--bg); position: relative; overflow: hidden; }
+
+/* SCREENS */
+.screen { display: none; flex-direction: column; height: 100%; overflow: hidden; }
+.screen.active { display: flex; }
+
+/* ─── SPLASH ─── */
+#sc-splash { background: var(--blue-dark); }
+.splash-inner { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 24px 16px; gap: 0; }
+.splash-ring { width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+.splash-logo { font-family: 'Nunito', sans-serif; font-size: 44px; font-weight: 900; color: #fff; letter-spacing: -1.5px; line-height: 1; margin-bottom: 4px; }
+.splash-logo span { color: var(--blue-light); }
+.splash-tag { font-size: 10.5px; color: rgba(255,255,255,.5); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 20px; }
+.splash-divider { width: 40px; height: 2px; background: rgba(126,200,240,.4); border-radius: 2px; margin-bottom: 18px; }
+.splash-desc { font-size: 13.5px; color: rgba(255,255,255,.75); line-height: 1.6; text-align: center; max-width: 280px; margin-bottom: 20px; }
+.splash-pills { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+.splash-pill { background: rgba(255,255,255,.1); border: .5px solid rgba(255,255,255,.2); border-radius: 30px; padding: 6px 12px; font-size: 11.5px; color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 5px; }
+.splash-pill i { font-size: 13px; color: var(--blue-light); }
+.splash-footer { width: 100%; border-top: .5px solid rgba(255,255,255,.1); padding: 14px 22px 20px; background: rgba(0,0,0,.12); }
+.splash-wip { text-align: center; font-size: 11px; color: rgba(255,255,255,.45); letter-spacing: .05em; margin-bottom: 12px; }
+.splash-wip span { background: rgba(255,255,255,.1); border: .5px solid rgba(255,255,255,.2); border-radius: 20px; padding: 3px 12px; }
+.btn-primary { width: 100%; background: #fff; color: var(--blue-dark); border: none; border-radius: 14px; padding: 15px; font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800; cursor: pointer; letter-spacing: .01em; transition: opacity .15s; }
+.btn-primary:hover { opacity: .88; }
+
+/* ─── HEADER ─── */
+.hdr { background: var(--blue-dark); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.hdr-logo { font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 900; color: #fff; letter-spacing: -.5px; }
+.hdr-logo span { color: var(--blue-light); }
+.hdr-sub { font-size: 9.5px; color: rgba(255,255,255,.48); margin-top: 1px; }
+.hdr-badge { background: rgba(255,255,255,.13); border: .5px solid rgba(255,255,255,.22); border-radius: 20px; padding: 4px 10px; font-size: 10.5px; color: rgba(255,255,255,.7); }
+.back-btn { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.14); border: .5px solid rgba(255,255,255,.22); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #fff; cursor: pointer; font-family: 'Nunito Sans', sans-serif; }
+.back-btn i { font-size: 14px; }
+.hdr-card-title { color: #fff; font-family: 'Nunito', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.1; }
+.hdr-card-sub { font-size: 9px; color: rgba(255,255,255,.55); margin-top: 2px; }
+
+/* ─── MENU SCROLL ─── */
+.menu-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 16px; }
+.search-wrap { padding: 10px 13px 0; }
+.search-bar { background: #fff; border-radius: 11px; border: .5px solid var(--border); display: flex; align-items: center; gap: 8px; padding: 0 13px; height: 40px; }
+.search-bar i { font-size: 16px; color: #9BB3CC; }
+.search-bar input { border: none; outline: none; background: transparent; font-family: 'Nunito Sans', sans-serif; font-size: 13px; color: var(--text); width: 100%; }
+.search-bar input::placeholder { color: #B8CDD8; }
+.sec-lbl { font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin: 13px 16px 7px; display: block; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px; }
+.card { background: #fff; border-radius: 13px; border: .5px solid var(--border); padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 5px; min-height: 80px; position: relative; overflow: hidden; transition: transform .12s, box-shadow .12s; }
+.card:active { transform: scale(.97); }
+.c-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 13px 13px 0 0; }
+.c-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.c-title { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.2; margin-top: 2px; }
+.c-tag { font-size: 9.5px; font-weight: 700; border-radius: 5px; padding: 2px 7px; display: inline-block; width: fit-content; }
+.card-wide { grid-column: 1/-1; flex-direction: row; align-items: center; gap: 11px; min-height: 54px; padding: 11px 13px; }
+.card-wide .c-icon { width: 34px; height: 34px; font-size: 18px; border-radius: 9px; flex-shrink: 0; }
+.card-wide .c-title { font-size: 12.5px; }
+.cw-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+.cw-txt { flex: 1; }
+
+/* color themes */
+.red .c-accent{background:var(--red)}.red .c-icon{background:var(--red-bg);color:var(--red-text)}.red .c-tag{background:var(--red-bg);color:var(--red-text)}
+.amb .c-accent{background:var(--amber)}.amb .c-icon{background:var(--amber-bg);color:var(--amber-text)}.amb .c-tag{background:var(--amber-bg);color:var(--amber-text)}
+.blu .c-accent{background:var(--blue)}.blu .c-icon{background:var(--blue-bg);color:var(--blue-text)}.blu .c-tag{background:var(--blue-bg);color:var(--blue-text)}
+.tea .c-accent{background:var(--teal)}.tea .c-icon{background:var(--teal-bg);color:var(--teal-text)}.tea .c-tag{background:var(--teal-bg);color:var(--teal-text)}
+.pur .c-accent{background:var(--purple)}.pur .c-icon{background:var(--purple-bg);color:var(--purple-text)}.pur .c-tag{background:var(--purple-bg);color:var(--purple-text)}
+.cor .c-accent{background:var(--coral)}.cor .c-icon{background:var(--coral-bg);color:var(--coral-text)}.cor .c-tag{background:var(--coral-bg);color:var(--coral-text)}
+.pnk .c-accent{background:var(--pink)}.pnk .c-icon{background:var(--pink-bg);color:var(--pink-text)}.pnk .c-tag{background:var(--pink-bg);color:var(--pink-text)}
+.grn .c-accent{background:var(--green)}.grn .c-icon{background:var(--green-bg);color:var(--green-text)}.grn .c-tag{background:var(--green-bg);color:var(--green-text)}
+.gry .c-accent{background:var(--gray)}.gry .c-icon{background:var(--gray-bg);color:var(--gray-text)}.gry .c-tag{background:var(--gray-bg);color:var(--gray-text)}
+
+/* ─── NAV ─── */
+.nav { background: #fff; border-top: .5px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 max(12px, env(safe-area-inset-bottom)); flex-shrink: 0; }
+.ni { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; font-size: 9.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 2px 8px; }
+.ni.on { color: var(--blue-mid); }
+.ni i { font-size: 20px; }
+
+/* ─── CARD DETAIL ─── */
+.det-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 13px 20px; }
+.det-section { background: #fff; border-radius: 13px; border: .5px solid var(--border); padding: 13px 14px; margin-bottom: 9px; }
+.det-sec-title { font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; margin-bottom: 9px; display: flex; align-items: center; gap: 5px; }
+.det-sec-title i { font-size: 15px; }
+
+.sev-row { display: flex; gap: 7px; margin-bottom: 9px; }
+.sev-box { flex: 1; border-radius: 9px; padding: 9px 8px; text-align: center; }
+.sev-lbl { font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+.sev-score { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; }
+.sev-desc { font-size: 9.5px; margin-top: 2px; }
+
+.step-list { list-style: none; }
+.step-list li { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; border-bottom: .5px solid #EEF2F7; font-size: 12px; color: var(--text); line-height: 1.5; }
+.step-list li:last-child { border-bottom: none; }
+.step-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: 7px; }
+
+.drug-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 7px; }
+.drug-row.cols2 { grid-template-columns: 1fr 1fr; }
+.drug-cell { background: #F5F8FC; border-radius: 8px; padding: 8px 9px; }
+.d-lbl { font-size: 9.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+.d-val { font-size: 11.5px; color: var(--text); font-weight: 700; line-height: 1.35; }
+.d-note { font-size: 9.5px; color: #9BB3CC; margin-top: 2px; }
+
+.warn { border-radius: 9px; padding: 9px 11px; display: flex; gap: 8px; align-items: flex-start; margin-top: 7px; }
+.warn i { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.warn p { font-size: 11.5px; line-height: 1.5; }
+.w-red{background:var(--red-bg);border:.5px solid #F09595}.w-red i,.w-red p{color:var(--red-text)}
+.w-amb{background:var(--amber-bg);border:.5px solid var(--amber)}.w-amb i,.w-amb p{color:var(--amber-text)}
+.w-tea{background:var(--teal-bg);border:.5px solid #5DCAA5}.w-tea i,.w-tea p{color:var(--teal-text)}
+.w-blu{background:var(--blue-bg);border:.5px solid #85B7EB}.w-blu i,.w-blu p{color:var(--blue-text)}
+.w-pur{background:var(--purple-bg);border:.5px solid #AFA9EC}.w-pur i,.w-pur p{color:var(--purple-text)}
+
+.flow { background: #F5F8FC; border-radius: 9px; padding: 9px 11px; margin-bottom: 7px; border-left: 3px solid var(--blue); }
+.flow.f-red{border-left-color:var(--red)}
+.flow.f-amb{border-left-color:var(--amber)}
+.flow.f-grn{border-left-color:var(--green)}
+.flow.f-pur{border-left-color:var(--purple)}
+.flow h4 { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 5px; }
+.flow h4.c-red{color:var(--red-text)}.flow h4.c-amb{color:var(--amber-text)}.flow h4.c-grn{color:var(--teal-text)}.flow h4.c-blu{color:var(--blue-text)}.flow h4.c-pur{color:var(--purple-text)}
+.flow ul { list-style: none; }
+.flow ul li { font-size: 11.5px; color: var(--text); padding: 2px 0; line-height: 1.45; }
+.flow ul li::before { content: '→ '; color: #9BB3CC; }
+
+.t-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 5px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+.tbl th { background: var(--blue-bg); color: var(--blue-text); font-weight: 800; padding: 5px 7px; text-align: center; font-size: 9.5px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.tbl td { padding: 5px 7px; border-bottom: .5px solid #EEF2F7; color: var(--text); text-align: center; font-size: 10.5px; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl .rl { text-align: left; font-weight: 700; color: var(--text-mid); font-size: 10.5px; white-space: nowrap; }
+.tbl-sed th { background: #E6F1FB; }
+.tbl-sed td:first-child { font-weight: 700; color: var(--blue-text); white-space: nowrap; }
+
+/* grid 2col for sections */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ══════════ SPLASH ══════════ -->
+<div id="sc-splash" class="screen active">
+  <div class="splash-inner">
+    <div class="splash-ring">
+      <svg width="54" height="54" viewBox="0 0 54 54" fill="none">
+        <rect x="22" y="6" width="10" height="42" rx="5" fill="white" opacity=".95"/>
+        <rect x="6" y="22" width="42" height="10" rx="5" fill="white" opacity=".95"/>
+        <circle cx="27" cy="27" r="7" fill="#7EC8F0" opacity=".9"/>
+      </svg>
+    </div>
+    <div class="splash-logo">Pedi<span>Pocket</span></div>
+    <div class="splash-tag">Urgencias Pediátricas · H. Comarcal de Laredo</div>
+    <div class="splash-divider"></div>
+    <div class="splash-desc">Guías rápidas de <strong style="color:#fff">actuación clínica</strong> para el Servicio de Urgencias Pediátricas</div>
+    <div class="splash-pills">
+      <div class="splash-pill"><i class="ti ti-bolt"></i>Acceso rápido</div>
+      <div class="splash-pill"><i class="ti ti-device-mobile"></i>Sin conexión</div>
+      <div class="splash-pill"><i class="ti ti-shield-check"></i>Validado</div>
+    </div>
+  </div>
+  <div class="splash-footer">
+    <div class="splash-wip"><span>🔄 En proceso de elaboración</span></div>
+    <button class="btn-primary" onclick="show('menu')">Acceder a PediPocket →</button>
+  </div>
+</div>
+
+<!-- ══════════ MENÚ ══════════ -->
+<div id="sc-menu" class="screen">
+  <div class="hdr">
+    <div><div class="hdr-logo">Pedi<span>Pocket</span></div><div class="hdr-sub">Urgencias Pediátricas · H. Comarcal de Laredo</div></div>
+    <div class="hdr-badge"><i class="ti ti-shield-check" style="font-size:10px;vertical-align:-1px;margin-right:3px"></i>v3.0</div>
+  </div>
+  <div class="menu-scroll">
+    <div class="search-wrap">
+      <div class="search-bar">
+        <i class="ti ti-search"></i>
+        <input type="text" placeholder="Buscar protocolo o fármaco…" oninput="filterCards(this.value)" id="srch">
+      </div>
+    </div>
+
+    <span class="sec-lbl">🔴 Emergencias críticas</span>
+    <div class="grid">
+      <div class="card red" data-kw="rcp parada cardiorrespiratoria reanimacion pcr adrenalina" onclick="showCard('rcp')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-heart-rate-monitor"></i></div><div class="c-title">RCP Pediátrica</div><div class="c-tag">PCR</div></div>
+      <div class="card amb" data-kw="anafilaxia alergia adrenalina epinefrina shock" onclick="showCard('anafilaxia')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-needle"></i></div><div class="c-title">Anafilaxia</div><div class="c-tag">Alérgica</div></div>
+      <div class="card red" data-kw="status epileptico convulsion diazepam midazolam levetiracetam valproato" onclick="showCard('epileptico')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-brain"></i></div><div class="c-title">Estatus Epiléptico</div><div class="c-tag">Neurológico</div></div>
+      <div class="card cor" data-kw="shock septico hipovolemico cardiogenico TEP volumen" onclick="showCard('shock')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-activity"></i></div><div class="c-title">Shock</div><div class="c-tag">Hemodinámico</div></div>
+    </div>
+
+    <span class="sec-lbl">🟡 Urgencias frecuentes</span>
+    <div class="grid">
+      <div class="card tea" data-kw="asma crisis broncoespasmo salbutamol pulmonary score PS" onclick="showCard('asma')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-wind"></i></div><div class="c-title">Crisis Asmática</div><div class="c-tag">Respiratorio</div></div>
+      <div class="card amb" data-kw="croup laringitis dexametasona adrenalina westley estridor" onclick="showCard('croup')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-stethoscope"></i></div><div class="c-title">Laringitis / Croup</div><div class="c-tag">Respiratorio</div></div>
+      <div class="card gry" data-kw="bronquiolitis score san juan sibilancias crepitantes lactante" onclick="showCard('bronquiolitis')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-lungs"></i></div><div class="c-title">Bronquiolitis</div><div class="c-tag">Respiratorio</div></div>
+      <div class="card pur" data-kw="convulsion febril midazolam diazepam fiebre CF" onclick="showCard('febril')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-temperature"></i></div><div class="c-title">Convulsión Febril</div><div class="c-tag">Neurológico</div></div>
+      <div class="card grn" data-kw="gastroenteritis vomitos diarrea gorelick ondansetron rehidratacion" onclick="showCard('gea')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-droplet"></i></div><div class="c-title">Gastroenteritis Aguda</div><div class="c-tag">Digestivo</div></div>
+      <div class="card grn" data-kw="hipoglucemia glucosa RIR rehidratacion IV SRO holliday" onclick="showCard('hipoglucemia')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-chart-line"></i></div><div class="c-title">Hipoglucemia / Rehidratación</div><div class="c-tag">Metabólico</div></div>
+      <div class="card blu" data-kw="itu infeccion urinaria cefixima fosfomicina orina urocultivo" onclick="showCard('itu')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-droplet-half-2"></i></div><div class="c-title">Sospecha ITU</div><div class="c-tag">Infeccioso</div></div>
+      <div class="card amb" data-kw="exantema rash varicela sarampion roséola molusco" onclick="showCard('exantema')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-mood-sick"></i></div><div class="c-title">Exantemas Víricos</div><div class="c-tag">Infeccioso</div></div>
+    </div>
+
+    <span class="sec-lbl">🔵 Dolor y procedimientos</span>
+    <div class="grid">
+      <div class="card pnk" data-kw="dolor analgesia sedacion oxido nitroso morfina fentanilo midazolam ketamina herida" onclick="showCard('dolor')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-pill"></i></div><div class="c-title">Sedoanalgesia</div><div class="c-tag">Farmacológico</div></div>
+      <div class="card cor" data-kw="fracturas manejo morfina fentanilo oxido nitroso ketamina" onclick="showCard('fracturas')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-bone"></i></div><div class="c-title">Manejo Fracturas</div><div class="c-tag">Procedimiento</div></div>
+      <div class="card cor card-wide" data-kw="quemaduras heridas dermabond lidocaina mepivacaina bupivacaina waterjel" onclick="showCard('quemaduras')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-flame"></i></div><div class="cw-txt"><div class="c-title">Quemaduras y Heridas / Dermabond</div><div class="cw-sub">Waterjel · Anestésicos locales · Pegamento biológico</div></div><div class="c-tag">Procedimiento</div></div>
+      <div class="card blu card-wide" data-kw="TEP triangulo evaluacion pediatrica ABCDE diagnostico fisiologico" onclick="showCard('tep')"><div class="c-accent"></div><div class="c-icon"><i class="ti ti-triangle"></i></div><div class="cw-txt"><div class="c-title">Triángulo Evaluación Pediátrica</div><div class="cw-sub">TEP · ABCDE · Diagnóstico fisiológico</div></div><div class="c-tag">Triaje</div></div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="ni on"><i class="ti ti-layout-grid"></i>Tarjetas</div>
+    <div class="ni" onclick="showCard('asma')"><i class="ti ti-wind"></i>Asma</div>
+    <div class="ni" onclick="showCard('epileptico')"><i class="ti ti-brain"></i>Status</div>
+    <div class="ni" onclick="showCard('dolor')"><i class="ti ti-pill"></i>Sedación</div>
+    <div class="ni" onclick="show('splash')"><i class="ti ti-info-circle"></i>Info</div>
+  </div>
+</div>
+
+<!-- ══════════ DETALLE ══════════ -->
+<div id="sc-card" class="screen">
+  <div id="card-hdr" class="hdr" style="padding:12px 15px;">
+    <div style="display:flex;align-items:center;gap:9px;">
+      <button class="back-btn" onclick="show('menu')"><i class="ti ti-arrow-left"></i>Menú</button>
+      <div><div id="crd-title" class="hdr-card-title"></div><div id="crd-sub" class="hdr-card-sub"></div></div>
+    </div>
+  </div>
+  <div id="card-body" class="det-scroll"></div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+const CARDS = {
+
+rcp:{color:'#A32D2D',title:'RCP Pediátrica',sub:'Parada cardiorrespiratoria · H. Laredo',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-urgent"></i>Secuencia RCP básica pediátrica</div>
+<div class="flow f-red"><h4 class="c-red">1. Seguridad y valoración</h4><ul><li>Asegurar zona segura · Estimular al niño · Pedir ayuda</li></ul></div>
+<div class="flow f-red"><h4 class="c-red">2. Apertura de vía aérea</h4><ul><li>Frente-mentón (sin trauma) · Tracción mandibular (con trauma)</li></ul></div>
+<div class="flow f-red"><h4 class="c-red">3. 5 ventilaciones de rescate</h4><ul><li>Inspiración lenta ~1 seg · Observar elevación tórax</li><li>Lactante: boca-boca-nariz · Niño: boca-boca</li></ul></div>
+<div class="flow f-red"><h4 class="c-red">4. Compresiones torácicas</h4><ul>
+<li>Si no hay pulso o FC &lt;60 lpm con mala perfusión</li>
+<li>Relación 15:2 (2 reanimadores) · 30:2 (1 reanimador) · Frecuencia 100–120/min</li>
+<li>Lactante: 2 dedos (1R) o 2 pulgares (2R) · 1/3 diámetro AP</li>
+<li>Niño: talón una o dos manos · 1/3 diámetro AP</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-urgent"></i>RCP avanzada — AVISAR PEDIATRÍA</div>
+<ul class="step-list">
+<li>Monitorización · Acceso vascular IV o intraóseo</li>
+<li><strong>Adrenalina IV/IO:</strong> 0,01 mg/kg (0,1 ml/kg dilución 1:10.000) cada 3–5 min</li>
+<li>Ritmos desfibrilables (FV/TVSP): <strong>desfibrilación 4 J/kg</strong></li>
+<li><strong>4H:</strong> hipoxia, hipovolemia, hipo/hiperpotasemia, hipotermia</li>
+<li><strong>4T:</strong> neumotórax tensión, taponamiento, tóxicos, tromboembolismo</li>
+</ul>
+<div class="drug-row">
+<div class="drug-cell"><div class="d-lbl">Adrenalina</div><div class="d-val">0,01 mg/kg IV/IO</div><div class="d-note">Cada 3–5 min</div></div>
+<div class="drug-cell"><div class="d-lbl">Amiodarona (FV)</div><div class="d-val">5 mg/kg IV/IO</div><div class="d-note">Máx 300 mg</div></div>
+<div class="drug-cell"><div class="d-lbl">Desfibrilación</div><div class="d-val">4 J/kg</div><div class="d-note">Ritmos desfib.</div></div>
+</div>
+</div>`},
+
+anafilaxia:{color:'#854F0B',title:'Anafilaxia',sub:'Criterios · Algoritmo 3 líneas · H. Laredo',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-list-check"></i>Criterios diagnósticos</div>
+<div class="warn w-amb"><i class="ti ti-info-circle"></i><p>Inicio agudo (min-horas) que afecta piel/mucosas (urticaria, eritema, edema labios/úvula/lengua) + al menos uno: compromiso respiratorio, ↓TA o síntomas disfunción orgánica.</p></div>
+<ul class="step-list" style="margin-top:7px">
+<li><strong>Compromiso respiratorio:</strong> disnea, sibilancias, estridor, hipoxemia</li>
+<li><strong>↓TA:</strong> lactantes &lt;70 · 1–10a: &lt;70+(edad×2) · &gt;10a: &lt;90 mmHg</li>
+<li><strong>Disfunción orgánica:</strong> síntomas GI persistentes (dolor abdominal, vómitos)</li>
+</ul>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-number-1"></i>Primera línea — SIEMPRE</div>
+<div class="flow f-amb"><h4 class="c-blu">Medidas inmediatas</h4><ul>
+<li>Retirar posible alérgeno · Decúbito supino (excepto dif. respiratoria)</li>
+<li>O₂ mascarilla reservorio · Monitor · Acceso venoso</li>
+<li><strong>Adrenalina IM 0,01 mg/kg (máx 0,5 mg)</strong> — cara anterolateral del muslo</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-number-2"></i>Segunda línea — si no responde en 5 min</div>
+<div class="flow f-amb"><h4 class="c-amb">Fallo CV / shock descompensado</h4><ul>
+<li>Expansión SSF 20 ml/kg · Segundo acceso venoso o intraóseo</li>
+<li>Estridor (obstrucción sup.): adrenalina neb 0,5 mg/kg (máx 5 mg)</li>
+<li>Broncoespasmo (obstrucción inf.): salbutamol inh 5–10 puff · neb &lt;20kg: 2,5 mg · &gt;20kg: 5 mg</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-number-3"></i>Tercera línea — contactar UCI</div>
+<div class="flow f-red"><h4 class="c-red">Escalar</h4><ul>
+<li>Repetir adrenalina IM cada 5 min · Repetir expansión líquidos IV</li>
+<li>Preparar perfusión adrenalina y/o glucagón</li>
+<li>Secuencia rápida intubación si no mejora</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#3B6D11"><i class="ti ti-circle-check"></i>Si estable → observación + alta</div>
+<div class="drug-row">
+<div class="drug-cell"><div class="d-lbl">Dexafort IV</div><div class="d-val">0,15 mg/kg/6–8h</div><div class="d-note">Máx 5 mg/dosis</div></div>
+<div class="drug-cell"><div class="d-lbl">Metilprednisolona</div><div class="d-val">1–2 mg/kg/dosis</div><div class="d-note">Máx 120 mg/día</div></div>
+<div class="drug-cell"><div class="d-lbl">Cetirizina oral</div><div class="d-val">1 vez/día</div><div class="d-note">&lt;20kg: 2,5mg · &gt;30kg: 10mg</div></div>
+</div>
+<ul class="step-list" style="margin-top:8px"><li>Derivación a Alergología infantil · Alta con recomendaciones</li></ul>
+</div>`},
+
+epileptico:{color:'#3C3489',title:'Estatus Epiléptico',sub:'Algoritmo por tiempo · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#3C3489"><i class="ti ti-clock"></i>0 min — ABCDE inmediato</div>
+<ul class="step-list">
+<li>Oxigenoterapia · Monitorización · Glucemia capilar</li>
+<li>Temperatura · Intentar acceso venoso</li>
+<li>Si glucemia &lt;60 mg/dl: glucosa IV · Si fiebre: antitérmicos</li>
+<li>Analítica: hemograma, electrolitos, tóxicos, niveles anticomiciales</li>
+</ul>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-clock"></i>5 min — 1ª línea BZD</div>
+<div class="g2">
+<div class="flow f-grn"><h4 class="c-grn">Sin vía IV</h4><ul>
+<li>Midazolam IM 0,15 mg/kg (máx 10 mg)</li>
+<li>Midazolam bucal/IN 0,3 mg/kg (máx 10 mg)</li>
+<li>Diacepam rectal 0,5 mg/kg (máx 10 mg)</li>
+</ul></div>
+<div class="flow f-amb"><h4 class="c-amb">Con vía IV</h4><ul>
+<li>Diacepam IV 0,3 mg/kg (máx 10 mg en &gt;5a, 5 mg en &lt;5a)</li>
+<li>Midazolam IV 0,15 mg/kg (máx 10 mg)</li>
+</ul></div>
+</div>
+<div class="warn w-amb"><i class="ti ti-refresh"></i><p>Repetir 2ª dosis BZD si no cede.</p></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-clock"></i>15 min — Canalizar vía IV/IO · 2ª línea</div>
+<div class="flow f-red"><h4 class="c-red">Elegir 1 fármaco</h4><ul>
+<li><strong>Levetiracetam IV:</strong> 30–60 mg/kg en 10 min (máx 1500 mg) · mantenimiento 25 mg/kg/12h</li>
+<li><strong>Valproato sódico IV*:</strong> 20 mg/kg en 2–5 min (máx 500 mg) · si cede 1–2 mg/kg/h</li>
+<li><strong>Fenitoína IV**:</strong> 20 mg/kg en 20 min (1 mg/kg/min), máx 1 g</li>
+</ul></div>
+<div class="warn w-red"><i class="ti ti-alert-circle"></i><p>Si no cede a los 30 min: 2º fármaco 2ª línea <strong>diferente al primero</strong>.</p></div>
+<div class="warn w-amb"><i class="ti ti-info-circle"></i><p>*Valproato: NO usar en &lt;2a. Contraindicado en hepatopatía, metabolopatía, enf. mitocondrial.<br>**Fenitoína: no indicada en cardiopatía ni crisis parcial unilateral en &lt;12 meses.</p></div>
+<div class="warn w-blu"><i class="ti ti-info-circle"></i><p>Considerar <strong>Piridoxina</strong> en &lt;3 años: 100 mg dosis única IV.</p></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-urgent"></i>30 min — Estatus refractario · UCIP</div>
+<div class="drug-row">
+<div class="drug-cell"><div class="d-lbl">Midazolam</div><div class="d-val">0,2 mg/kg bolo</div><div class="d-note">0,1–0,4 mg/kg/h</div></div>
+<div class="drug-cell"><div class="d-lbl">Propofol</div><div class="d-val">3–5 mg/kg bolo</div><div class="d-note">5–10 mg/kg/h</div></div>
+<div class="drug-cell"><div class="d-lbl">Tiopental</div><div class="d-val">2–3 mg/kg bolo</div><div class="d-note">3–5 mg/kg/h</div></div>
+</div>
+</div>`},
+
+asma:{color:'#1B5FA5',title:'Crisis Asmática',sub:'Pulmonary Score · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-chart-bar"></i>Pulmonary Score (PS)</div>
+<div class="t-wrap"><table class="tbl" style="min-width:400px">
+<thead><tr><th></th><th colspan="2">PS 0</th><th colspan="2">PS 1</th><th colspan="2">PS 2</th><th colspan="2">PS 3</th></tr>
+<tr><th></th><th>&lt;6a</th><th>&gt;6a</th><th>&lt;6a</th><th>&gt;6a</th><th>&lt;6a</th><th>&gt;6a</th><th>&lt;6a</th><th>&gt;6a</th></tr></thead>
+<tbody>
+<tr><td class="rl">FR</td><td>&lt;30</td><td>&lt;20</td><td>31–45</td><td>21–35</td><td>46–60</td><td>36–50</td><td>&gt;60</td><td>&gt;50</td></tr>
+<tr><td class="rl">Sibilancias</td><td colspan="2">No</td><td colspan="2">Final esp.</td><td colspan="2">Toda esp.</td><td colspan="2">Insp+esp*</td></tr>
+<tr><td class="rl">Uso ECM</td><td colspan="2">No</td><td colspan="2">Incr. leve</td><td colspan="2">Aumentado</td><td colspan="2">Máximo</td></tr>
+</tbody></table></div>
+<div class="warn w-blu" style="margin-top:8px"><i class="ti ti-info-circle"></i><p>*Sin sibilancias (hipoventilación) + ↑ECM → puntuar sibilancias con 3. Si PS y SpO₂ discordantes: clasificar por el de mayor gravedad.</p></div>
+<div class="sev-row" style="margin-top:8px">
+<div class="sev-box" style="background:#EAF3DE"><div class="sev-lbl" style="color:#3B6D11">Leve</div><div class="sev-score" style="color:#27500A">0–3</div><div class="sev-desc" style="color:#3B6D11">SpO₂ ≥94%</div></div>
+<div class="sev-box" style="background:#FAEEDA"><div class="sev-lbl" style="color:#854F0B">Moderada</div><div class="sev-score" style="color:#633806">4–6</div><div class="sev-desc" style="color:#854F0B">SpO₂ 91–94%</div></div>
+<div class="sev-box" style="background:#FCEBEB"><div class="sev-lbl" style="color:#A32D2D">Grave</div><div class="sev-score" style="color:#791F1F">7–9</div><div class="sev-desc" style="color:#A32D2D">SpO₂ &lt;91%</div></div>
+</div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#3B6D11"><i class="ti ti-circle-check"></i>Leve (PS 0–3, SpO₂ ≥94%)</div>
+<div class="flow f-grn"><h4 class="c-grn">Salbutamol inhalado — hasta 3 ciclos/h</h4><ul>
+<li>5–10 kg: 4 puff · 10–20 kg: 6 puff · &gt;20 kg: 8 puff · Reevaluar tras cada SABA</li>
+</ul></div>
+<div class="warn w-tea"><i class="ti ti-arrow-right"></i><p><strong>Mejoría:</strong> Alta. β2 inhalado ambulatorio 3–5 días. Valorar Dexametasona 2ª dosis 24h o Prednisona oral 3–5 días.</p></div>
+<div class="warn w-red"><i class="ti ti-alert-circle"></i><p><strong>No mejoría:</strong> Avisar Pediatra. Escalar a moderada.</p></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-alert-triangle"></i>Moderada (PS 4–6, SpO₂ 91–94%)</div>
+<div class="flow f-amb"><h4 class="c-amb">Broncodilatador</h4><ul>
+<li>Salbutamol 4–8 puff hasta 3 ciclos/h</li>
+<li>Salbutamol neb 0,15 mg/kg · &lt;20 kg: 2,5 mg · &gt;20 kg: 5 mg</li>
+</ul></div>
+<div class="flow f-amb"><h4 class="c-amb">Corticoide sistémico (dosis única, máx 12 mg/24h)</h4><ul>
+<li>Dexametasona oral 0,3 mg/kg</li>
+<li>Prednisona o Prednisolona 1 mg/kg/día (1ª hora) vo</li>
+</ul></div>
+<div class="flow f-amb"><h4 class="c-amb">O₂ si SpO₂ &lt;90–92% · Bromuro ipratropio 2–3 dosis neb</h4><ul>
+<li>&lt;20 kg: 250 mcg · &gt;20 kg: 500 mcg</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-urgent"></i>Grave (PS 7–9, SpO₂ &lt;91%) — AVISAR PEDIATRÍA</div>
+<div class="flow f-red"><h4 class="c-red">Tratamiento urgente</h4><ul>
+<li>Salbutamol neb 0,15 mg/kg + SSF + O₂ (8 l)</li>
+<li>Valorar adrenalina SC 0,01 cc/kg</li>
+<li>Dexametasona 0,6 mg/kg VO/IM/IV</li>
+<li>Prednisona 1–2 mg/kg/día (1ª hora) sistémico</li>
+<li>O₂ si SpO₂ &lt;92% · Bromuro ipratropio: &lt;20 kg 250 mcg · &gt;20 kg 500 mcg</li>
+<li>Sulfato magnesio IV 40 mg/kg</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#5a7090"><i class="ti ti-pill"></i>Presentaciones</div>
+<ul class="step-list">
+<li>Salbutamol neb: Ventolín® 5 mg/1 ml · Salbuair® 2,5/5 mg en 2,5 ml</li>
+<li>Salbutamol MDI 100 mcg/puff · Bromuro ipratropio MDI 20 mcg/puff</li>
+<li>Estilsona gotas 7 mg/ml · Prednisona cp 2,5/5/10/30/50 mg · Dexametasona sol. 1 mg/ml (H)</li>
+</ul>
+</div>`},
+
+croup:{color:'#854F0B',title:'Laringitis Aguda / Croup',sub:'Escala Westley · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-chart-bar"></i>Escala de Westley</div>
+<div class="t-wrap"><table class="tbl" style="min-width:380px">
+<thead><tr><th>Parámetro</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4–5</th></tr></thead>
+<tbody>
+<tr><td class="rl">Estridor inspiratorio</td><td>Ausente</td><td>Reposo c/fonendo</td><td>Reposo sin fonendo</td><td></td><td></td></tr>
+<tr><td class="rl">Tiraje</td><td>Ausente</td><td>Leve</td><td>Moderado</td><td>Grave</td><td></td></tr>
+<tr><td class="rl">Ventilación</td><td>Normal</td><td>Disminuida</td><td>Muy disminuida</td><td></td><td></td></tr>
+<tr><td class="rl">Cianosis</td><td>Ausente</td><td></td><td></td><td></td><td>Agitación/reposo</td></tr>
+<tr><td class="rl">Conciencia</td><td>Normal</td><td></td><td></td><td></td><td>Alterado</td></tr>
+</tbody></table></div>
+<div class="sev-row" style="margin-top:8px">
+<div class="sev-box" style="background:#EAF3DE"><div class="sev-lbl" style="color:#3B6D11">Leve</div><div class="sev-score" style="color:#27500A">&lt;3</div></div>
+<div class="sev-box" style="background:#FAEEDA"><div class="sev-lbl" style="color:#854F0B">Moderada</div><div class="sev-score" style="color:#633806">3–7</div></div>
+<div class="sev-box" style="background:#FCEBEB"><div class="sev-lbl" style="color:#A32D2D">Grave</div><div class="sev-score" style="color:#791F1F">≥7</div></div>
+</div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#3B6D11"><i class="ti ti-circle-check"></i>Leve (&lt;3)</div>
+<ul class="step-list">
+<li>Dexametasona oral 0,15 mg/kg (máx 8 mg)</li>
+<li>Explicar proceso · Humedad ambiental · Ambiente tranquilo · Líquidos · Analgesia/antiinflamatorio</li>
+</ul>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-alert-triangle"></i>Moderada (3–7)</div>
+<div class="flow f-amb"><h4 class="c-amb">Tratamiento</h4><ul>
+<li>Dexametasona oral 0,3 mg/kg (máx 8 mg)</li>
+<li>Adrenalina 1:1000 neb: 0,5 cc/kg (máx 5 mg) en 5 cc SSF (3 cc para cualquier peso)</li>
+<li>O₂ al 100% flujos bajos 4–6 l/min</li>
+<li>Ambiente tranquilo · Humedad · Líquidos · Analgesia</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-urgent"></i>Grave (≥7) — AVISAR PEDIATRÍA</div>
+<div class="flow f-red"><h4 class="c-red">Tratamiento urgente</h4><ul>
+<li>Dexametasona oral/IM/IV 0,6 mg/kg (máx 16 mg)</li>
+<li>Adrenalina 1:1000 neb: 0,5 cc/kg (máx 5 mg) en 5 cc SSF</li>
+<li>O₂ 100% flujos bajos 4–6 l/min · Opcional Budesonida neb alternante</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#5a7090"><i class="ti ti-pill"></i>Dexametasona oral — notas</div>
+<ul class="step-list">
+<li>Se puede repetir a las 24 horas · No hay jarabe comercial</li>
+<li>Preparación magistral hospital 1 mg/ml (nevera) · Fortecortin® amp (4 mg/ml, 40 mg/5 ml) · Fortecortin® cp (1, 4 y 8 mg)</li>
+</ul>
+</div>`},
+
+bronquiolitis:{color:'#5F5E5A',title:'Bronquiolitis',sub:'Escala H. San Juan de Dios · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-chart-bar"></i>Escala Hospital San Juan de Dios</div>
+<div class="t-wrap"><table class="tbl" style="min-width:380px">
+<thead><tr><th>Parámetro</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+<tbody>
+<tr><td class="rl">Sibilancias/crepitantes</td><td>No</td><td>Inspiratorias</td><td>Insp + espir.</td><td>Intercostal sup. + supraesternal</td></tr>
+<tr><td class="rl">Tiraje</td><td>No</td><td>Subcostal, intercostal inf.</td><td>Aleteo + supraclavicular</td><td>Intercostal sup. + supraesternal</td></tr>
+<tr><td class="rl">Entrada de aire</td><td>Normal</td><td>Regular, simétrica</td><td>Asimétrica</td><td>Muy disminuida</td></tr>
+<tr><td class="rl">StcO₂ (sin/con O₂)</td><td>≥95% sin O₂</td><td>&gt;94% FiO₂&lt;40%</td><td>≤94% FiO₂&lt;40%</td><td>&lt;91%</td></tr>
+<tr><td class="rl">FR &lt;3m</td><td>&lt;40</td><td>40–59</td><td>60–70</td><td>&gt;70</td></tr>
+<tr><td class="rl">FR 3–12m</td><td>&lt;30</td><td>30–49</td><td>50–60</td><td>&gt;60</td></tr>
+<tr><td class="rl">FR 12–24m</td><td>&lt;30</td><td>30–39</td><td>40–50</td><td>&gt;50</td></tr>
+<tr><td class="rl">FC &lt;12m</td><td>&lt;130</td><td>130–149</td><td>150–170</td><td>&gt;170</td></tr>
+<tr><td class="rl">FC 1–2a</td><td>&lt;110</td><td>110–120</td><td>120–140</td><td>&gt;140</td></tr>
+</tbody></table></div>
+<div class="sev-row" style="margin-top:8px">
+<div class="sev-box" style="background:#EAF3DE"><div class="sev-lbl" style="color:#3B6D11">Leve</div><div class="sev-score" style="color:#27500A">&lt;5</div></div>
+<div class="sev-box" style="background:#FAEEDA"><div class="sev-lbl" style="color:#854F0B">Moderada</div><div class="sev-score" style="color:#633806">6–10</div></div>
+<div class="sev-box" style="background:#FCEBEB"><div class="sev-lbl" style="color:#A32D2D">Grave</div><div class="sev-score" style="color:#791F1F">11–16</div></div>
+</div>
+</div>`},
+
+febril:{color:'#534AB7',title:'Convulsión Febril',sub:'Definición · Fármacos · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#3C3489"><i class="ti ti-info-circle"></i>Definición</div>
+<div class="warn w-pur"><i class="ti ti-info-circle"></i><p>Convulsión asociada a T° ≥38°C · Generalizada · Única en el proceso · &lt;15 min de duración · Niño &gt;3 meses y &lt;6 años. Sin infección SNC, sin alteración metabólica aguda, sin historia de convulsiones afebriles previas.</p></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#3C3489"><i class="ti ti-list-check"></i>Diagnóstico clínico</div>
+<ul class="step-list">
+<li>Anamnesis: raramente presenciada — <strong>historia cuidadosa a quien estuvo presente</strong> (llegan postcríticos)</li>
+<li>Exploración física completa</li>
+<li>Exámenes complementarios: <strong style="color:#A32D2D">filiar etiología de la fiebre</strong></li>
+<li>Glucemia capilar · Gasometría capilar (Radiometer) · Valorar analítica</li>
+</ul>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-pill"></i>Fármacos anticonvulsivantes</div>
+<div class="t-wrap"><table class="tbl" style="min-width:380px">
+<thead><tr><th>Fármaco</th><th>Vía</th><th>Dosis</th><th>Presentación</th></tr></thead>
+<tbody>
+<tr><td><strong>Midazolam</strong></td><td>Oral/yugal</td><td>0,3 mg/kg, máx 10 mg</td><td>Buccolam 2,5·5·7,5·10 mg sol. oral</td></tr>
+<tr><td></td><td>Intranasal</td><td>0,3 mg/kg, máx 10 mg</td><td>Off-label. Atomizador. Repartir ambas fosas</td></tr>
+<tr><td></td><td>IM</td><td>0,2 mg/kg, máx 10 mg</td><td>Amp 15 mg/3 ml · Amp 5 mg/5 ml</td></tr>
+<tr><td></td><td>IV</td><td>0,15 mg/kg, máx 7,5 mg</td><td>Amp 15 mg/3 ml (diluir)</td></tr>
+<tr><td><strong>Diazepam</strong></td><td>Rectal</td><td>0,5 mg/kg, máx 20 mg. No en &lt;6 meses</td><td>Stesolid rectal 10 mg/5 ml · 5 mg/2,5 ml</td></tr>
+<tr><td></td><td>IV</td><td>0,2 mg/kg, máx 10 mg</td><td>Amp 10 mg/2 ml</td></tr>
+</tbody></table></div>
+</div>`},
+
+gea:{color:'#0F6E56',title:'Gastroenteritis Aguda',sub:'Algoritmo · Gorelick · Ondansetrón · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-player-play"></i>Algoritmo diagnóstico-terapéutico</div>
+<div class="flow"><h4 class="c-blu">1. Diagnóstico diferencial vómitos/diarrea</h4><ul>
+<li>Sospecha GEA → descartar hipoglucemia (glucemia &lt;45 mg/dl)</li>
+<li>Si hipoglucemia: decaimiento, obnubilación, sudoración → manejo hipoglucemia</li>
+</ul></div>
+<div class="flow f-amb"><h4 class="c-amb">2. Escala de Gorelick — valorar deshidratación</h4><ul>
+<li>Ojos hundidos · Mucosas secas · Ausencia de lágrimas</li>
+<li><strong>Pérdida de turgencia cutánea · Deterioro del estado general</strong></li>
+<li><strong>Pulso radial débil · FC &gt;150 lpm · Respiración anormal · Oliguria</strong></li>
+<li>Puntuación: &lt;3 leve · 3–5 moderada · 6–10 grave</li>
+</ul></div>
+<div class="flow f-grn"><h4 class="c-grn">3. Sin deshidratación → Alta a domicilio</h4><ul>
+<li>Tolerancia yogur · Sueroterapia oral de mantenimiento</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-pill"></i>Ondansetrón</div>
+<ul class="step-list">
+<li>Indicaciones: vómitos incoercibles, necesidad de rehidratación</li>
+<li>Dosis: <strong>0,15 mg/kg, máximo 8 mg</strong></li>
+<li style="color:#A32D2D"><strong>Contraindicado:</strong> cuadros obstructivos y riesgo de arritmia</li>
+</ul>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#3B6D11"><i class="ti ti-apple"></i>Recomendaciones de alimentación</div>
+<ul class="step-list">
+<li>Iniciar alimentación lo más precoz posible</li>
+<li>Lactancia materna: mantener sin restricciones</li>
+<li>Fórmula artificial: reanudar normal (sin diluciones)</li>
+<li>Dieta normal: evitar azúcares simples y grasas</li>
+<li><strong style="color:#A32D2D">Evitar:</strong> bebidas isotónicas, refrescos, zumos y limonada casera alcalina</li>
+</ul>
+</div>`},
+
+hipoglucemia:{color:'#3B6D11',title:'Hipoglucemia y Rehidratación IV',sub:'Manejo · RIR · Estándar · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#3B6D11"><i class="ti ti-apple"></i>Hipoglucemia — estable, consciente, sin vómitos</div>
+<div class="warn w-tea"><i class="ti ti-circle-check"></i><p>Hidratos de carbono de alto índice glucémico (10–20 g) → <strong>vía oral</strong>. Mantenimiento: HC absorción lenta.</p></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-urgent"></i>Hipoglucemia — ↓ conciencia, vómitos o no corrección → VÍA IV</div>
+<div class="flow f-red"><h4 class="c-red">Bolo IV (0,25–0,5 g/kg de glucosa)</h4><ul>
+<li>Suero glucosado 10%: 2,5–5 ml/kg a ritmo 3 ml/min</li>
+<li>Control glucemia a los 30 min · Se puede repetir bolo</li>
+</ul></div>
+<div class="flow f-amb"><h4 class="c-amb">Mantenimiento IV (4–8 mg/kg/min de glucosa)</h4><ul>
+<li>Suero glucosado 10%: 2,5–5 ml/kg/hora</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-droplet"></i>Rehidratación IV Rápida (RIR) — Glucosalino 2,5%</div>
+<ul class="step-list">
+<li>Suero: glucosalino 2,5% (500 ml SSF + 25 ml glucosmón R50)</li>
+<li>Volumen: 10–20 ml/kg/hora (máx 700 ml/h, no superar déficit estimado)</li>
+<li>Tiempo: 1–3 horas (reevaluaciones periódicas + tolerancia oral simultánea)</li>
+<li>Indicaciones: deshidratación leve-moderada con RO fracasada o grave</li>
+</ul>
+<div class="warn w-red"><i class="ti ti-alert-circle"></i><p>Contraindicaciones: inestabilidad hemodinámica · lactantes &lt;6 meses · Na &lt;130 o &gt;150 mEq/l · cardióp./nefróp.</p></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-droplet"></i>Rehidratación IV Estándar — Glucosalino 5%</div>
+<ul class="step-list">
+<li>Suero: glucosalino 5% (500 ml SSF + 50 ml glucosmón R50)</li>
+<li>Volumen: necesidades basales (Holliday-Segar) + déficit estimado</li>
+<li>Déficit estimado = % deshidratación × 10 × peso (kg)</li>
+<li>Isonatrémica → 24h · Hiponatrémica → 12–24h · Hipernatrémica → 48–72h</li>
+</ul>
+<div class="drug-row">
+<div class="drug-cell"><div class="d-lbl">&lt;10 kg</div><div class="d-val">100 ml/kg/día</div></div>
+<div class="drug-cell"><div class="d-lbl">10–20 kg</div><div class="d-val">50 ml/kg (sobre 10 kg) + 1000 ml</div></div>
+<div class="drug-cell"><div class="d-lbl">&gt;20 kg</div><div class="d-val">20 ml/kg (sobre 20 kg) + 1500 ml</div></div>
+</div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#0F6E56"><i class="ti ti-droplet"></i>Rehidratación oral — SRO</div>
+<ul class="step-list">
+<li>SRO 5–10 ml cada 3–5 min. Si vómito: pausa 20 min y reinicio</li>
+<li>Deshidratación leve → 30–50 ml/kg · moderada → 50–100 ml/kg</li>
+<li>Tiempo: iso/hiponatrémica 4–6h · hipernatrémica 8–12h</li>
+<li>Mantenimiento: máx 150 ml/kg/día · 5–10 ml/kg tras deposición · 2–3 ml/kg tras vómito</li>
+</ul>
+<div class="warn w-red"><i class="ti ti-x"></i><p>Contraindicaciones SRO: deshidratación grave, íleo, inestabilidad hemodinámica, sospecha abdomen agudo, enfermedad de base (intestino corto)</p></div>
+</div>`},
+
+itu:{color:'#185FA5',title:'Sospecha ITU Pediátrica',sub:'Algoritmo · Antibióticos · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-info-circle"></i>Síntomas orientativos ITU</div>
+<div class="warn w-blu"><i class="ti ti-info-circle"></i><p>Fiebre sin foco, vómitos, dolor lumbar, clínica miccional. Considerar información remitida por su pediatra.</p></div>
+<div class="sev-row" style="margin-top:8px">
+<div class="sev-box" style="background:#FCEBEB"><div class="sev-lbl" style="color:#A32D2D">Lactante &lt;3m</div><div class="sev-score" style="color:#791F1F;font-size:12px">Fiebre o mal estado general</div></div>
+<div class="sev-box" style="background:#FAEEDA"><div class="sev-lbl" style="color:#854F0B">Lactante &gt;3m</div><div class="sev-score" style="color:#633806;font-size:12px">Fiebre sin foco, buen EG</div></div>
+</div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#0F6E56"><i class="ti ti-flask"></i>Recogida de orina</div>
+<ul class="step-list">
+<li><strong>Lactante &lt;3m o mal estado:</strong> orina al acecho/sondaje. Avisar Pediatría, considerar ingreso</li>
+<li><strong>No continentes &lt;6m:</strong> recogida al vuelo (limpieza adecuada)</li>
+<li><strong>No continentes &gt;6m:</strong> Labstix® de orina (mitad chorro miccional)</li>
+<li><strong>Continentes:</strong> historia-exploración y recogida de orina</li>
+</ul>
+<div class="warn w-blu" style="margin-top:7px"><i class="ti ti-info-circle"></i><p><strong>Técnica acecho:</strong> agua/jabón o SSF · gasas estériles · bote estéril. Lavado genitales externos. Masaje suprapúbico con gasa mojada.</p></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-microscope"></i>Alteración de sedimento (*)</div>
+<ul class="step-list">
+<li>&gt;10 leucocitos/campo · Nitritos positivos · Bacteriuria</li>
+<li>Sedimento alterado: cursar urocultivo + avisar Pediatría para valorar ingreso</li>
+<li>Sedimento normal: alta de urgencias</li>
+</ul>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#3C3489"><i class="ti ti-pill"></i>Antibioterapia al alta</div>
+<div class="flow f-pur"><h4 class="c-pur">ITU febril (pielonefrítica)</h4><ul>
+<li><strong>Cefixima:</strong> 8 mg/kg/día en 1–2 dosis, 7–10 días (1ª dosis: 16 mg/kg)</li>
+<li>Alternativa: cefuroxima-axetilo 15–20 mg/kg/día en 2 dosis, 7–10 días</li>
+</ul></div>
+<div class="flow f-grn"><h4 class="c-grn">ITU vías bajas</h4><ul>
+<li>Fosfomicina: 100 mg/kg/día en 3 dosis, 5 días</li>
+<li>Alternativa: amoxicilina-clavulánico 40 mg/kg/día en 3 dosis, 5 días</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-building-hospital"></i>Criterios ingreso H. Laredo</div>
+<ul class="step-list">
+<li>Alteración del TEP · Lactantes &lt;3 meses · No tolerancia oral · No poder asegurar cumplimiento/seguimiento</li>
+</ul>
+<div class="warn w-amb"><i class="ti ti-calendar"></i><p>Control 48–72h en CS: ver urocultivo y evolución. Si no mejora en 48h o empeora antes: acudir de nuevo a Urgencias.</p></div>
+</div>`},
+
+exantema:{color:'#854F0B',title:'Exantemas Víricos en Niños',sub:'Maculopapulosos · Vesiculosos · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-table"></i>Exantemas maculopapulosos</div>
+<div class="t-wrap"><table class="tbl" style="min-width:520px;font-size:10px">
+<thead><tr><th>Enfermedad</th><th>Edad</th><th>Etiología</th><th>Exantema</th><th>Excl.</th><th>Tto.</th></tr></thead>
+<tbody>
+<tr><td><strong>Exantema súbito (6ª)</strong></td><td>6–24m</td><td>HHV-6/7</td><td>Maculopapuloso, no confluente, tronco/cara/EE. Fiebre alta → exantema brusco</td><td>Fin cuadro</td><td>Sintomático</td></tr>
+<tr><td><strong>Eritema infeccioso (5ª)</strong></td><td>4–10a</td><td>Parvovirus B19</td><td>Eritema «bofetada» mejillas + generalizado «encajado». Remisión/exacerbación</td><td>Innec.</td><td>Sintomático</td></tr>
+<tr><td><strong>Sarampión (1ª)</strong></td><td>&lt;15m no vacun.</td><td>Paramixovirus</td><td>Manchas Koplik + maculopapuloso céfalo-caudal, palmas y plantas</td><td>5d desde exantema</td><td>Sintomático. Vacunación.</td></tr>
+<tr><td><strong>Rubéola (3ª)</strong></td><td>Similar sarampión</td><td>Togavirus</td><td>Erupción rosada céfalo-caudal. Adenopatías occipitales, retroauriculares, cervicales</td><td>5d desde exantema</td><td>Sintomático. Vacunación.</td></tr>
+<tr><td><strong>Mononucleosis</strong></td><td>&lt;5a y adolesc.</td><td>VEB</td><td>Edema párpado sup., hepatoesplenomegalia. 10–15% exantema maculopapular</td><td>Innec.</td><td>Sintomático ATB (80%)</td></tr>
+<tr><td><strong>Exantemas inesp.</strong></td><td>6m–5a</td><td>Enterovirus, Coxsackie</td><td>Macular o papular céfalo-caudal concurrente a fiebre</td><td>Dep. causante</td><td>Sintomático</td></tr>
+<tr><td><strong>Molusco contagioso</strong></td><td>2–6a</td><td>Poxvirus</td><td>Pápulas cupuliformes umbilicadas en cara, tronco, EE</td><td>Innec.</td><td>Curetaje</td></tr>
+<tr><td><strong>Pitiriasis rosada Gibert</strong></td><td>Niños mayores y adolesc.</td><td>HHV-6/7</td><td>Placa heraldo → papuloescamativas en tronco y proximal EE (palmas respetadas)</td><td>Innec.</td><td>Sintomático</td></tr>
+</tbody></table></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-table"></i>Exantemas vesiculosos</div>
+<div class="t-wrap"><table class="tbl" style="min-width:460px;font-size:10px">
+<thead><tr><th>Enfermedad</th><th>Edad</th><th>Exantema</th><th>Contagio</th><th>Excl.</th><th>Tratamiento</th></tr></thead>
+<tbody>
+<tr><td><strong>Varicela</strong></td><td>1–14a</td><td>Mácula-pápula-vesícula-costra en distintas fases. Extensión céfalo-caudal</td><td>Desde 2d antes hasta fase costra</td><td>5d desde inicio exantema</td><td>Sintomático. <strong>EVITAR AINES</strong> (Sd. Reye). Aciclovir en ID y gestación.</td></tr>
+<tr><td><strong>Enf. boca-mano-pie</strong></td><td>&lt;5a</td><td>Vesículas zonas distales y nalgas. Enantema oral</td><td>Muy alta. Guarderías. Verano-otoño</td><td>Innecesario</td><td>Sintomático</td></tr>
+<tr><td><strong>Herpes simple</strong></td><td>6m–5a</td><td>Vesículas sobre base eritematosa-costras. 1ª infección: gingivoestomatitis</td><td>Secreciones resp.</td><td>Hasta fase costra</td><td>Sintomático + vaselina. Aciclovir en primoinfecciones o recidivas frecuentes</td></tr>
+<tr><td><strong>Herpes zóster</strong></td><td>&gt;5a</td><td>Vesículas arracimadas eritematosas metaméricas → costra</td><td>Reactivación infección previa</td><td>Hasta fase costra</td><td>Sintomático. Aciclovir/Valaciclovir si riesgo complicaciones</td></tr>
+</tbody></table></div>
+</div>`},
+
+dolor:{color:'#72243E',title:'Sedoanalgesia — Fármacos',sub:'Tabla completa · Reparación heridas · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#72243E"><i class="ti ti-table"></i>Tabla de fármacos para sedoanalgesia</div>
+<div class="t-wrap"><table class="tbl tbl-sed" style="min-width:580px;font-size:10px">
+<thead><tr><th>Fármaco</th><th>Presentación</th><th>Dosis</th><th>Máxima</th><th>Inicio (min)</th><th>Duración (h)</th><th>Antídoto</th></tr></thead>
+<tbody>
+<tr><td>Óxido nitroso</td><td>Bala</td><td>–</td><td>Máx 1h</td><td>3</td><td>Acaba al retirar</td><td>O₂ en reservorio</td></tr>
+<tr><td>Midazolam</td><td>Amp 3 ml (5 mg/ml) · Amp 5 ml (1 mg/ml)</td><td>IN: 0,2–0,5 mg/kg · IV/IM &lt;6a: 0,05–0,1 mg/kg · ≥6a: 0,03–0,05 mg/kg (repetir c/5 min si precisa)</td><td>IN: 10 mg · IV &lt;6a: 6 mg · ≥6a: 10 mg</td><td>IN:10–20 · IV:5–10 · IM:30–60</td><td>0,5–1,5</td><td>Flumazenilo IV 0,01 mg/kg. Repetir c/1–2 min (máx 0,3 mg/dosis, 2 mg total)</td></tr>
+<tr><td>Fentanilo</td><td>Amp 3 ml (50 mcg/ml)</td><td>IN: 1,5–3 mcg/kg · IV: 1–5 mcg/kg (diluir*) · &lt;6m: 0,3–0,5 mcg/kg · SC: 1–3 mcg/kg</td><td>50 mcg</td><td>0,5–1</td><td>0,5–1</td><td>Naloxona IV/IM 0,01 mg/kg. Repetir IV c/2–3 min o IM c/10 min</td></tr>
+<tr><td>Morfina</td><td>Amp 1 ml (10 mg/ml)</td><td>VO: 0,2 mg/kg (**) · IV/SC: 0,1 mg/kg (diluir*)</td><td>VO: 20 mg · IV/SC: 15 mg</td><td>3–5</td><td>2–4</td><td>Naloxona IV/IM 0,01 mg/kg</td></tr>
+<tr><td>Ketamina</td><td>Amp 10 ml (50 mg/ml)</td><td>IV: 1,5 mg/kg</td><td>5 mg/kg total</td><td>0,5</td><td>0,5</td><td>–</td></tr>
+</tbody></table></div>
+<div class="warn w-blu" style="margin-top:8px"><i class="ti ti-info-circle"></i><p>(*) Morfina y fentanilo IV: diluir en 50 ml SSF o SG5%, pasar en 5 min.<br>(**) Morfina oral: diluir 1 ml (10 mg/ml) en 9 ml SG5% → concentración 1 mg/ml.</p></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-first-aid-kit"></i>Manejo dolor — reparación de heridas</div>
+<div class="flow"><h4 class="c-blu">Preparación (siempre)</h4><ul>
+<li>Explicar procedimiento al niño y sus padres · Organizar presencia de padres</li>
+<li>Buscar actividades de distracción · Colchón de vacío para inmovilización</li>
+<li>Valorar indicación Dermabond® (lo menos doloroso)</li>
+</ul></div>
+<div class="flow"><h4 class="c-blu">Anestesia tópica (todos los casos)</h4><ul>
+<li><strong>Gel LAT</strong> (Lidocaína, Adrenalina, Tetracaína): nevera. De elección salvo contraindicaciones (no en zonas acras). 20–30 min antes, cubrir con apósito transparente.</li>
+<li>Mepivacaína 2%: 4 mg/kg (0,2 ml/kg), máx 6 mg/kg. No vasoconstrictor en zonas acras.</li>
+<li>Lidocaína 2%: 1–2 mg/kg (0,05–0,1 ml/kg), máx 5 mg/kg. Nervios digitales: 0,8 ml lid 2%, máx 1,5–2 ml cara lateral dedo.</li>
+</ul></div>
+<div class="g2" style="margin-top:7px">
+<div class="flow f-amb"><h4 class="c-amb">Niño no colaborador</h4><ul>
+<li>Ansiedad: Midazolam IN 0,3 mg/kg (si vía: Midazolam IV)</li>
+<li>Dolor: Fentanilo IN 1,5 mcg/kg (si vía: morfina 0,1–0,2 mg/kg o fentanilo 1–2 mcg/kg IV diluidos)</li>
+</ul></div>
+<div class="flow f-pur"><h4 class="c-pur">Niño &gt;2–3a colaborador</h4><ul>
+<li>Óxido nitroso: mín 3–4 min antes, contacto verbal, &gt;10 bar</li>
+<li>Si fracaso: sedoanalgesia IV/IN</li>
+<li>Casos especiales: Ketamina IV 1–1,5 mg/kg ± Midazolam IV 0,05–0,1 mg/kg</li>
+</ul></div>
+</div>
+</div>`},
+
+fracturas:{color:'#3C3489',title:'Manejo de Fracturas',sub:'Analgesia y sedoanalgesia · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#3C3489"><i class="ti ti-player-play"></i>Aproximación inicial</div>
+<ul class="step-list">
+<li>TEP + ABCDE + examen en busca de lesiones asociadas</li>
+<li>Detección y control de hemorragias · Exploración neurovascular de la extremidad</li>
+</ul>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#0F6E56"><i class="ti ti-pill"></i>Fractura aislada con deformidad — instalar cómodamente e iniciar analgesia</div>
+<div class="flow f-grn"><h4 class="c-grn">Analgesia inicial</h4><ul>
+<li>Morfina oral 0,2 mg/kg o SC 0,1 mg/kg</li>
+<li>Fentanilo IN 1,5 mcg/kg o SC 1 mcg/kg</li>
+<li>Considerar óxido nitroso hasta conseguir efecto analgésico</li>
+<li>Inmovilización + reevaluación neurovascular posterior</li>
+</ul></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#854F0B"><i class="ti ti-alert-triangle"></i>Si precisa reducción — añadir una opción</div>
+<div class="g2">
+<div class="flow f-amb"><h4 class="c-amb">No colaborador o reducción dificultosa</h4>
+<p style="font-size:10.5px;font-weight:700;color:#854F0B;margin:4px 0 4px">Sedoanalgesia IV</p>
+<ul>
+<li>Midazolam IV 0,05–0,1 mg/kg + Morfina IV 0,1 mg/kg (o Fentanilo IV 1–2 mcg/kg)</li>
+<li>Ketamina IV 1–1,5 mg/kg</li>
+</ul></div>
+<div class="flow f-pur"><h4 class="c-pur">Colaborador &gt;2–3a, reducción «tirón»</h4>
+<p style="font-size:10.5px;font-weight:700;color:#3C3489;margin:4px 0 4px">Óxido nitroso + opioide</p>
+<ul>
+<li>Fentanilo IN 1,5 mcg/kg (mín 10 min antes)</li>
+<li>Si vía: morfina IV 0,1 mg/kg o fentanilo IV 1–2 mcg/kg</li>
+<li>+ Óxido nitroso (mín 3–4 min antes)</li>
+</ul></div>
+</div>
+</div>`},
+
+quemaduras:{color:'#993C1D',title:'Quemaduras y Heridas',sub:'Dermabond · Anestésicos · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#993C1D"><i class="ti ti-flame"></i>Manejo de quemaduras</div>
+<div class="g2">
+<div class="flow f-amb"><h4 class="c-amb">Primer día</h4><ul>
+<li>Poner Waterjel en urgencias + envolver en film transparente</li>
+<li>Analgesia: óxido nitroso / midazolam + fentanilo / ketamina IV</li>
+<li>Avisar Pediatría para revisión 24h en cirugía pediátrica (salvo festivo)</li>
+</ul></div>
+<div class="flow f-grn"><h4 class="c-grn">Segundo día</h4><ul>
+<li>Si festivo: retirar Waterjel en urgencias, poner Aquacel Ag o Suprathel + gasas + vendarlas</li>
+<li>NO quitar Aquacel (¡se cae solo!). Si pegado: Blastoestimulina con masaje hasta que se despegue</li>
+<li>Tras quitar Aquacel: Blastoestimulina diaria 1 semana. ¡No Silvederma!</li>
+</ul></div>
+</div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-droplet-2"></i>Dermabond® — Pegamento biológico</div>
+<div class="g2">
+<div><div class="d-lbl" style="margin-bottom:5px">Indicaciones</div><ul class="step-list">
+<li>Herida &lt;5 cm · limpia · primeras 6 horas</li>
+<li>Bordes lineales y aproximados · no profundas</li>
+</ul></div>
+<div><div class="d-lbl" style="margin-bottom:5px">Contraindicaciones</div><ul class="step-list">
+<li>Mordeduras · mucosas / cavidad oral</li>
+<li>Zonas de humedad, tensión (codos, nudillos, rodillas) salvo inmovilización</li>
+<li>Hipersensibilidad a cianoacrilato</li>
+</ul></div>
+</div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-needle"></i>Anestésicos locales</div>
+<div class="t-wrap"><table class="tbl">
+<thead><tr><th>Fármaco</th><th>Presentación</th><th>Dosis local</th><th>Dosis máx</th><th>Inicio (min)</th></tr></thead>
+<tbody>
+<tr><td><strong>Mepivacaína</strong></td><td>2% (20 mg/ml) amp 10 ml y 2 ml · 1% (10 mg/ml) amp 10 ml</td><td>4 mg/kg</td><td>6 mg/kg</td><td>10–15</td></tr>
+<tr><td><strong>Lidocaína</strong></td><td>2% (20 mg/ml) amp 10 ml y 5 ml · 5% (50 mg/ml) amp 10 ml (carro paradas)</td><td>1–2 mg/kg</td><td>5 mg/kg</td><td>10–15</td></tr>
+<tr><td><strong>Bupivacaína</strong></td><td>0,25% (2,5 mg/ml) amp 10 ml Inibsacain® · con epinefrina 5 mcg/ml amp 10 ml · 0,5% amp 4 ml y 10 ml</td><td>2 mg/kg</td><td>2 mg/kg</td><td>20</td></tr>
+</tbody></table></div>
+</div>`},
+
+shock:{color:'#993C1D',title:'Shock Pediátrico',sub:'TEP · Diagnóstico · Manejo · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#993C1D"><i class="ti ti-activity"></i>Diagnóstico fisiológico por TEP</div>
+<div class="g2">
+<div class="drug-cell" style="background:#FAEEDA;border:.5px solid #EF9F27"><div class="d-lbl" style="color:#854F0B">Shock compensado</div><div class="d-val" style="color:#633806">Circulación cutánea alterada. Aspecto N · Resp. N</div><div class="d-note">Diarrea, deshidratación, hemorragia</div></div>
+<div class="drug-cell" style="background:#FCEBEB;border:.5px solid #F09595"><div class="d-lbl" style="color:#A32D2D">Shock descompensado</div><div class="d-val" style="color:#791F1F">Aspecto + Circulación alterados</div><div class="d-note">Hemorragia grave, sepsis, quemadura, deshidratación grave</div></div>
+</div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#5a7090"><i class="ti ti-info-circle"></i>Tipos de shock</div>
+<ul class="step-list">
+<li><strong>Hipovolémico:</strong> deshidratación, hemorragia, quemaduras</li>
+<li><strong>Distributivo/séptico:</strong> sepsis, anafilaxia</li>
+<li><strong>Cardiogénico:</strong> cardiopatía, arritmia, miocarditis</li>
+<li><strong>Obstructivo:</strong> neumotórax a tensión, taponamiento cardíaco</li>
+</ul>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-player-play"></i>Manejo inicial</div>
+<div class="flow"><h4 class="c-blu">ABCDE · Estabilización</h4><ul>
+<li>Monitor · O₂ · Acceso venoso urgente · Analítica</li>
+<li>Expansión SSF 20 ml/kg en 5–10 min · Reevaluar</li>
+<li>Repetir bolos si precisa · Valorar drogas vasoactivas si no responde</li>
+<li>Avisar Pediatría si shock descompensado o no responde a volumen</li>
+</ul></div>
+</div>`},
+
+tep:{color:'#185FA5',title:'Triángulo Evaluación Pediátrica',sub:'TEP · ABCDE · Diagnóstico fisiológico · H. Laredo 2024',html:`
+<div class="det-section">
+<div class="det-sec-title" style="color:#185FA5"><i class="ti ti-triangle"></i>Triángulo de Evaluación Pediátrica (TEP)</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:9px">
+<div class="drug-cell" style="background:#E6F1FB;border:.5px solid #85B7EB"><div class="d-lbl" style="color:#185FA5">Aspecto</div><ul style="font-size:10.5px;color:#0C447C;padding:0;list-style:none;line-height:1.7"><li>• Tono</li><li>• Reactividad</li><li>• Mirada</li><li>• Consolabilidad</li><li>• Llanto/lenguaje</li></ul></div>
+<div class="drug-cell" style="background:#FAEEDA;border:.5px solid #EF9F27"><div class="d-lbl" style="color:#854F0B">Circulación cutánea</div><ul style="font-size:10.5px;color:#633806;padding:0;list-style:none;line-height:1.7"><li>• Palidez</li><li>• Livideces</li><li>• Cutis marmorata</li><li>• Cianosis</li></ul></div>
+<div class="drug-cell" style="background:#E1F5EE;border:.5px solid #5DCAA5"><div class="d-lbl" style="color:#0F6E56">Respiración</div><ul style="font-size:10.5px;color:#085041;padding:0;list-style:none;line-height:1.7"><li>• Tiraje, aleteo</li><li>• Taquipnea</li><li>• Quejido, estridor</li><li>• Disfonía, sibilancias</li></ul></div>
+</div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#5a7090"><i class="ti ti-chart-grid-dots"></i>Diagnóstico fisiológico</div>
+<div class="t-wrap"><table class="tbl" style="font-size:10.5px">
+<thead><tr><th>Aspecto</th><th>Resp.</th><th>Circulación</th><th>Diagnóstico</th><th>Causas frecuentes</th></tr></thead>
+<tbody>
+<tr><td>N</td><td>N</td><td>N</td><td><strong>Normal</strong></td><td>–</td></tr>
+<tr><td>N</td><td>Alter.</td><td>N</td><td>Dificultad respiratoria</td><td>Asma, bronquiolitis, laringitis, neumonía</td></tr>
+<tr><td>N</td><td>Alter.</td><td>Alter.</td><td>Fallo respiratorio</td><td>Broncospasmo grave, laringitis grave, trauma torácico</td></tr>
+<tr><td>N</td><td>N</td><td>Alter.</td><td>Shock compensado</td><td>Diarrea, deshidratación, hemorragia</td></tr>
+<tr><td>Alter.</td><td>N</td><td>Alter.</td><td>Shock descompensado</td><td>Hemorragia grave, sepsis, quemadura, trauma</td></tr>
+<tr><td>Alter.</td><td>N</td><td>N</td><td>Disfunción SNC</td><td>Hipoglucemia, intoxicación, lesión cerebral, sepsis</td></tr>
+<tr><td>Alter.</td><td>Alter.</td><td>Alter.</td><td>Fallo cardiorrespiratorio</td><td>Parada cardiorrespiratoria o riesgo</td></tr>
+</tbody></table></div>
+</div>
+<div class="det-section">
+<div class="det-sec-title" style="color:#A32D2D"><i class="ti ti-list-numbers"></i>Secuencia de actuación</div>
+<div class="drug-row">
+<div class="drug-cell"><div class="d-lbl">1</div><div class="d-val">TEP</div></div>
+<div class="drug-cell"><div class="d-lbl">2</div><div class="d-val">ABCDE</div></div>
+<div class="drug-cell"><div class="d-lbl">3</div><div class="d-val">Estabilización</div></div>
+</div>
+<div class="drug-row cols2" style="margin-top:6px">
+<div class="drug-cell"><div class="d-lbl">4</div><div class="d-val">Historia clínica</div></div>
+<div class="drug-cell"><div class="d-lbl">5</div><div class="d-val">Exploración física</div></div>
+</div>
+<div class="warn w-red" style="margin-top:7px"><i class="ti ti-alert-circle"></i><p>Si TEP <strong>inestable</strong>: ABCDE inmediatamente, antes de historia y exploración.</p></div>
+</div>`}
+};
+
+function show(sc){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sc-'+sc).classList.add('active');
+  if(sc==='menu'){const s=document.getElementById('srch');if(s){s.value='';filterCards('');}}
+}
+
+function showCard(id){
+  const c=CARDS[id]; if(!c) return;
+  document.getElementById('card-hdr').style.background=c.color;
+  document.getElementById('crd-title').textContent=c.title;
+  document.getElementById('crd-sub').textContent=c.sub;
+  document.getElementById('card-body').innerHTML=c.html;
+  show('card');
+  document.getElementById('card-body').scrollTop=0;
+}
+
+function filterCards(q){
+  q=q.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{
+    const txt=(c.innerText+' '+(c.dataset.kw||'')).toLowerCase();
+    c.style.display=(!q||txt.includes(q))?'':'none';
+  });
+}
+</script>
+</body>
+</html>
